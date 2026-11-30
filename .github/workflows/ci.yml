@@ -1,0 +1,45 @@
+name: CI
+
+on: [push, pull_request]
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install platformio
+      - run: pio test -e native
+
+  static-analysis:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get install -y cppcheck
+      - run: cppcheck --enable=warning,style,performance --error-exitcode=1 --inline-suppr -I lib/can_msgs -I lib/e2e -I lib/uds lib/
+
+  dbc-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install cantools
+      - run: python -c "import cantools; db = cantools.database.load_file('dbc/minivehicle.dbc'); print([m.name for m in db.messages])"
+
+  build-firmware:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        env: [central_ecu, sensor_ecu, actuator_ecu, gateway_ecu]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/cache@v4
+        with:
+          path: ~/.platformio
+          key: pio-${{ matrix.env }}-${{ hashFiles('platformio.ini') }}
+      - run: pip install platformio
+      - run: pio run -e ${{ matrix.env }}

@@ -1,0 +1,7 @@
+.pio/
+.vscode/
+.venv/
+__pycache__/
+*.blf
+*.asc
+.DS_Store
