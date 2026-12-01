@@ -32,7 +32,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        env: [central_ecu, sensor_ecu, actuator_ecu, gateway_ecu]
+        env: [stm32_ecu, esp32_node]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

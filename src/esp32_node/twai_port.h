@@ -1,4 +1,4 @@
-// Thin wrapper around the ESP32 TWAI (CAN) driver, shared by the three ESP32 nodes.
+// Thin wrapper around the ESP32 TWAI (CAN) driver, used by the ESP32 node.
 #pragma once
 
 #include <stdint.h>

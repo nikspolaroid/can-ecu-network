@@ -1,4 +1,4 @@
-"""Minimal UDS tester for the central ECU (single-frame ISO-TP, 0x7E0 -> 0x7E8).
+"""Minimal UDS tester for the STM32 ECU (single-frame ISO-TP, 0x7E0 -> 0x7E8).
 
     python tools/uds_tester.py --port /dev/cu.usbserial-XXXX
 
@@ -14,7 +14,7 @@ import can
 REQ_ID, RESP_ID = 0x7E0, 0x7E8
 NRC = {0x11: "serviceNotSupported", 0x12: "subFunctionNotSupported", 0x13: "incorrectMessageLength",
        0x14: "responseTooLong", 0x31: "requestOutOfRange"}
-DTC_NAMES = {0xC10000: "Lost comm with sensor ECU", 0xC10100: "E2E failure 0x100", 0x010100: "Over-temperature"}
+DTC_NAMES = {0xC10000: "Lost comm with ESP32 sensor", 0xC10100: "E2E failure 0x100", 0x010100: "Over-temperature"}
 
 
 class Tester:
@@ -53,6 +53,7 @@ def main() -> None:
         print("Throttle %         ", t.request(b"\x22\x01\x00")[3])
         temp_raw = t.request(b"\x22\x01\x01")[3]
         print(f"Temperature         {temp_raw * 0.5 - 40:.1f} degC")
+        print("Servo angle deg    ", t.request(b"\x22\x02\x00")[3])
         n_active = t.request(b"\x19\x01\x01")[5]
         n_confirmed = t.request(b"\x19\x01\x08")[5]
         print(f"DTCs                {n_active} active, {n_confirmed} confirmed")
