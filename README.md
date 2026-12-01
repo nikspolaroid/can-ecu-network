@@ -1,5 +1,10 @@
 # can-ecu-network
 
+![CI](https://github.com/nikspolaroid/can-ecu-network/actions/workflows/ci.yml/badge.svg)
+![CAN](https://img.shields.io/badge/CAN-500%20kbit%2Fs-blue)
+![UDS](https://img.shields.io/badge/UDS-ISO%2014229-blue)
+![MCU](https://img.shields.io/badge/MCU-STM32F446%20%7C%20ESP32-green)
+
 A **4-ECU automotive CAN network** on real hardware: an STM32 central ECU and three ESP32 nodes
 exchange E2E-protected signals at 500 kbit/s and expose **UDS diagnostics (ISO 14229)**.
 A laptop connects through one ESP32 acting as a **USB-CAN adapter (SLCAN)** for
@@ -26,7 +31,7 @@ flowchart LR
 
 | Node | Board | Role | Shows these skills |
 |---|---|---|---|
-| Central ECU | STM32 Nucleo (bxCAN, HAL) | Control logic, timeout monitoring, DTC memory, UDS server on 0x7E0/0x7E8 | Bare-metal STM32, HAL, CAN bit timing, diagnostics |
+| Central ECU | STM32 Nucleo-F446RE (bxCAN, HAL) | Control logic, timeout monitoring, DTC memory, UDS server on 0x7E0/0x7E8 | Bare-metal STM32, HAL, CAN bit timing, diagnostics |
 | Sensor ECU | ESP32 #1 (TWAI) | Reads 2 pots, sends cyclic `SensorData` with alive counter + CRC | Cyclic scheduling, ADC, E2E protection |
 | Actuator ECU | ESP32 #2 (TWAI) | Drives servo/LED from `ActuatorCmd`, goes to a **safe state** on timeout or E2E error | Functional-safety thinking (ISO 26262 ideas) |
 | Gateway ECU | ESP32 #3 (TWAI) | Lawicel/SLCAN protocol over USB, so the PC sees a real CAN interface | Protocol implementation, tooling |
@@ -38,6 +43,26 @@ flowchart LR
 - `lib/uds` is a UDS server (single-frame ISO-TP) supporting `0x10 0x11 0x14 0x19/01 0x22 0x3E` with negative responses.
 - Host-side unit tests (Unity, `pio test -e native`) cover all three libraries, and CI runs them on every push.
 - `tools/` has a live DBC-decoded monitor and a UDS tester in Python.
+
+## Status
+| Phase | Topic | State |
+|---|---|---|
+| 0 | Toolchain, shared libraries, 20 host unit tests, CI | ✅ done |
+| 1 | First frames: sensor ESP32 → gateway → laptop | ⏳ waiting for transceivers |
+| 2 | STM32 Nucleo-F446RE on the bus | ⏳ |
+| 3 | E2E checks, timeouts, safe state, DTCs on hardware | ⏳ |
+| 4 | UDS diagnostics end to end | ⏳ |
+| 5 | Stretch: multi-frame ISO-TP, FreeRTOS, HIL test suite | ⏳ |
+
+Details for each phase are in [docs/roadmap.md](docs/roadmap.md).
+
+## Branches
+| Branch | Purpose |
+|---|---|
+| `main` | Stable firmware, libraries, tools and docs |
+| [`testing`](../../tree/testing) | System/HIL test plan (SYS-001…011) and a pytest suite that drives the bus through the gateway ESP32 |
+| [`lab-assist`](../../tree/lab-assist) | Hardware bring-up checklist, troubleshooting table and lab log |
+| [`teaching`](../../tree/teaching) | 10-module learning path (CAN physical layer to UDS and AUTOSAR), with exercises and interview questions |
 
 ## Getting started
 ```bash
