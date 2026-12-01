@@ -1,8 +1,8 @@
 # Roadmap
 
-Each phase gives you a working demo and something concrete to say in an interview.
+Each phase ends with a working demo and a set of concepts you have practised.
 
-| Phase | Goal | Done when | Interview talking point |
+| Phase | Goal | Done when | What you learn |
 |---|---|---|---|
 | **0 · Setup** (week 1) | Toolchain, blink on both boards, `pio test -e native` green | CI badge is green | PlatformIO, Unity, GitHub Actions |
 | **1 · ESP32 gateway** (week 1) | ESP32 speaks SLCAN; `can_monitor.py` connects | Monitor opens the port | SLCAN protocol, python-can |
@@ -11,19 +11,19 @@ Each phase gives you a working demo and something concrete to say in an intervie
 | **4 · Diagnostics** (week 4) | UDS via `uds_tester.py` | Read DIDs and DTC count, clear DTCs | ISO 14229, ISO 15765-2, NRCs |
 | **5 · Stretch goals** | Pick 1–2 | | |
 
-## Stretch goals (choose by the role you are targeting)
-- **Automotive SW (Bosch, Conti, ZF, Vector, ETAS):**
+## Stretch goals (choose by interest)
+- **Automotive software:**
   - Full ISO-TP multi-frame (First Frame, Flow Control, Consecutive Frame), then `0x19 02` and a 17-byte VIN DID.
     You can then test against `udsoncan` + `can-isotp`.
   - FreeRTOS on the STM32: one task per cycle, a CAN RX interrupt with a queue, and measured jitter.
   - MISRA-C check with `cppcheck --addon=misra`, tracked in CI.
-- **Test / validation (HIL roles):** a pytest suite on the laptop that injects frames through the ESP32 and asserts
+- **Test / validation (HIL):** a pytest suite on the laptop that injects frames through the ESP32 and asserts
   the ECU's reactions, plus fault injection (bad CRC, frozen counter, bus-off recovery).
 - **Ethernet / IoT:** the ESP32 also publishes signals over Wi-Fi with MQTT or a small web dashboard.
-  Tie this to Automotive Ethernet / SOME/IP in the write-up.
+  Compare this with how Automotive Ethernet / SOME/IP solves the same problem.
 - **Data:** log to BLF with `can_monitor.py --log run.blf` and feed it into `can-diag-agent`.
 
-## Measurements worth putting in the README
+## Measurements worth recording in the README
 - Bus load at 500 kbit/s
 - Cycle-time jitter of 0x100 (`can_monitor.py --stats`)
 - Fault reaction time: from the CAN wire being pulled to the servo reaching 0°
