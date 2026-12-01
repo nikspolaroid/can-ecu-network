@@ -1,9 +1,9 @@
 # Learning path (branch: teaching)
 
-Each module ties a concept to **code in this repo** and ends with an exercise and interview questions.
+Each module ties a concept to **code in this repo** and ends with an exercise and self-check questions.
 Write your answers in `learn/notes/` in your own words. Explaining it back is how it sticks.
 
-| # | Module | Read in this repo | Exercise | Interview questions to master |
+| # | Module | Read in this repo | Exercise | Self-check questions |
 |---|---|---|---|---|
 | 1 | **CAN physical layer**: differential signalling, dominant/recessive, termination | `docs/wiring.md` | Measure the bus resistance, explain why it is 60 Ω | Why twisted pair? What happens without termination? |
 | 2 | **CAN frame & arbitration**: SOF, ID, DLC, CRC, ACK, bit stuffing | `src/esp32_node/main.cpp` | Which of 0x100, 0x200 and 0x7E0 wins arbitration? Why? | How does CSMA/CR work? What is an ACK error? |
