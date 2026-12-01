@@ -1,6 +1,6 @@
 """Live CAN monitor: decodes frames with the project DBC and shows cycle-time statistics.
 
-    python tools/can_monitor.py --port /dev/cu.usbserial-XXXX          # real bus via gateway ESP32
+    python tools/can_monitor.py --port /dev/cu.usbserial-XXXX          # real bus via the ESP32
     python tools/can_monitor.py --interface virtual --channel demo     # no hardware
 """
 from __future__ import annotations
@@ -26,7 +26,7 @@ def open_bus(args: argparse.Namespace) -> can.BusABC:
 def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--interface", default="slcan")
-    p.add_argument("--port", help="serial port of the gateway ESP32 (slcan)")
+    p.add_argument("--port", help="serial port of the ESP32 (slcan)")
     p.add_argument("--channel", default="vcan0")
     p.add_argument("--stats", action="store_true", help="print cycle-time jitter every 2 s instead of frames")
     p.add_argument("--log", help="also write a .blf/.asc/.log file (python-can format by suffix)")
