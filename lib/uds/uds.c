@@ -111,7 +111,7 @@ static bool svc_clear_dtc(uds_server_t *srv, const uint8_t *req, uint8_t len, re
     return true;
 }
 
-static bool svc_read_dtc(uds_server_t *srv, const uint8_t *req, uint8_t len, resp_t *r)
+static bool svc_read_dtc(const uds_server_t *srv, const uint8_t *req, uint8_t len, resp_t *r)
 {
     if (len < 2u) {
         negative(r, req[0], UDS_NRC_INCORRECT_LENGTH);
