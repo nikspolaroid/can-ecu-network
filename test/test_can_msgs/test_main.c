@@ -47,29 +47,35 @@ static void test_sensor_data_clamps(void)
     TEST_ASSERT_EQUAL_UINT8(255, d[3]);
 }
 
-static void test_actuator_cmd_roundtrip_and_clamp(void)
+static void test_ecu_status_roundtrip(void)
 {
-    actuator_cmd_t in = {.servo_angle_deg = 200, .led_brightness_pct = 55, .mode = OP_MODE_LIMP};
-    actuator_cmd_t out;
+    ecu_status_t in = {.mode = OP_MODE_LIMP, .servo_angle_deg = 90, .sensor_timeout = false,
+                       .e2e_fault = true, .over_temp = true, .active_dtc_count = 2, .uptime_s = 300};
+    ecu_status_t out;
     uint8_t d[8] = {0};
-    pack_actuator_cmd(&in, d);
-    unpack_actuator_cmd(d, &out);
-    TEST_ASSERT_EQUAL_UINT8(180, out.servo_angle_deg);
-    TEST_ASSERT_EQUAL_UINT8(55, out.led_brightness_pct);
+    pack_ecu_status(&in, d);
+
+    TEST_ASSERT_EQUAL_HEX8(0x02, d[0]);
+    TEST_ASSERT_EQUAL_HEX8(90, d[1]);
+    TEST_ASSERT_EQUAL_HEX8(0x06, d[2]);
+    TEST_ASSERT_EQUAL_HEX8(0x2C, d[4]); /* 300 = 0x012C little endian */
+    TEST_ASSERT_EQUAL_HEX8(0x01, d[5]);
+
+    unpack_ecu_status(d, &out);
     TEST_ASSERT_EQUAL(OP_MODE_LIMP, out.mode);
+    TEST_ASSERT_FALSE(out.sensor_timeout);
+    TEST_ASSERT_TRUE(out.e2e_fault);
+    TEST_ASSERT_TRUE(out.over_temp);
+    TEST_ASSERT_EQUAL_UINT8(2, out.active_dtc_count);
+    TEST_ASSERT_EQUAL_UINT16(300, out.uptime_s);
 }
 
-static void test_actuator_status_flags(void)
+static void test_ecu_status_clamps_servo(void)
 {
-    actuator_status_t in = {.servo_angle_deg = 90, .fault_timeout = true, .fault_e2e = false, .safe_state = true};
-    actuator_status_t out;
+    ecu_status_t in = {.mode = OP_MODE_NORMAL, .servo_angle_deg = 250};
     uint8_t d[8] = {0};
-    pack_actuator_status(&in, d);
-    TEST_ASSERT_EQUAL_HEX8(0x05, d[3]);
-    unpack_actuator_status(d, &out);
-    TEST_ASSERT_TRUE(out.fault_timeout);
-    TEST_ASSERT_FALSE(out.fault_e2e);
-    TEST_ASSERT_TRUE(out.safe_state);
+    pack_ecu_status(&in, d);
+    TEST_ASSERT_EQUAL_UINT8(180, d[1]);
 }
 
 int main(void)
@@ -78,7 +84,7 @@ int main(void)
     RUN_TEST(test_sensor_data_roundtrip);
     RUN_TEST(test_sensor_data_raw_layout_matches_dbc);
     RUN_TEST(test_sensor_data_clamps);
-    RUN_TEST(test_actuator_cmd_roundtrip_and_clamp);
-    RUN_TEST(test_actuator_status_flags);
+    RUN_TEST(test_ecu_status_roundtrip);
+    RUN_TEST(test_ecu_status_clamps_servo);
     return UNITY_END();
 }
