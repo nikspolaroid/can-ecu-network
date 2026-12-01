@@ -10,7 +10,7 @@ An STM32 Nucleo-F446RE acting as the vehicle ECU controls a servo, monitors faul
 **UDS diagnostics (ISO 14229)**. The same ESP32 is also the **USB-CAN adapter (SLCAN)**, so a laptop can
 watch and talk to the bus with `python-can`, `cantools` and SavvyCAN.
 
-> Portfolio project for embedded / automotive internships (Werkstudent / Praktikum).
+> A learning project for CAN, embedded C and automotive diagnostics.
 > It complements [`can-diag-agent`](https://github.com/nikspolaroid/can-diag-agent): this project produces **real** CAN traffic and DTCs.
 
 ## Architecture
