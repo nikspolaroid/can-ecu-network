@@ -25,7 +25,7 @@ flowchart LR
     E <-- "USB serial (SLCAN)" --> PC["Laptop<br/>can_monitor.py · uds_tester.py · SavvyCAN"]
 ```
 
-| Node | Board | Role | Shows these skills |
+| Node | Board | Role | What you learn |
 |---|---|---|---|
 | Vehicle ECU | STM32 Nucleo-F446RE (bxCAN, HAL) | Servo control with Normal/Limp/Fault modes, timeout and E2E monitoring, DTC memory, UDS server on 0x7E0/0x7E8 | Bare-metal STM32, HAL, CAN bit timing, hardware filters, PWM, diagnostics, safe state |
 | Sensor + gateway | ESP32 (TWAI) | Sends cyclic `SensorData` with alive counter and CRC; bridges the bus to USB with the Lawicel/SLCAN protocol | Cyclic scheduling, ADC, E2E protection, protocol implementation |
@@ -64,7 +64,7 @@ Details for each phase are in [docs/roadmap.md](docs/roadmap.md).
 | `main` | Stable firmware, libraries, tools and docs |
 | [`testing`](../../tree/testing) | System/HIL test plan and a pytest suite that drives the bus through the ESP32 |
 | [`lab-assist`](../../tree/lab-assist) | Hardware bring-up checklist, troubleshooting table and lab log |
-| [`teaching`](../../tree/teaching) | 10-module learning path (CAN physical layer to UDS and AUTOSAR), with exercises and interview questions |
+| [`teaching`](../../tree/teaching) | 10-module learning path (CAN physical layer to UDS and AUTOSAR), with exercises and self-check questions |
 
 ## Getting started
 ```bash
